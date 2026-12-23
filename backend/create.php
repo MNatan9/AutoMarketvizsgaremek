@@ -6,11 +6,9 @@ require_once __DIR__ . "/../includes/response.php";
 
 requireLogin();
 
-
-if (!isset($_SESSION["user_id"])) {
-    http_response_code(401);
-    response(false, "Először jelentkezz be!");
-    exit;
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
+    response(false, "Nem megfelelő kérés!");
 }
 
 $data = json_decode(file_get_contents("php://input"), true);
